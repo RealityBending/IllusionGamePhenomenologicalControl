@@ -1,0 +1,532 @@
+Received: from LO0P302MB1264.GBRP302.PROD.OUTLOOK.COM (2603:10a6:600:405::9)
+ by LOEP302MB104655.GBRP302.PROD.OUTLOOK.COM with HTTPS; Mon, 30 Nov 2026
+ 19:32:44 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=RzQ4hQl0x8uVGRM3T03XT3T9Vpq+Qt555HTfG0ZqcUAD1fz/VyyYlDOD+pZ4rhHfGgYnAcMsJaYNbT3GGa802p4pcim060XTslbdBf7eMqP1A5x+jQCFNGYyw+8vS6dqdUGHmjeLHaFqSmr/zI1CQi8VOZnjDMwHPeeaUPw8MF1wi94cpGfuNUsPtX95IddxMB63uhmCnmwdwwaQkOg63BmuY6fw47FZkf7PkSzY6lJ3KoSxidDHs4JdGUYJ3feh8Bj8HODbJLDx4yAHocmEMy9dqeSBWMxTSNY+TwId6ArtH+8f31/7eWYsVewTOyMU/d8JYumlE6cnTPoUnkmK4g==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pCncW4cpJTQU0hs0y/RJfnJidKPMr+4x6K0r39MNkKw=;
+ b=lDhAQ2DOVr5IxBi6rvYB8avh9hBwYZpoaoi9JzerxuNouMrX9gojL+XCeTPBL40lAITVn0EVzRm/dgtpni/t6ku4138Vj0cim+DQN6GsvP49uZpTkYTE8vQvX4JziTDJHYFuLYLhQKo3z5olacnyA6ZXvkcjYuOCvNwK75CnLemIcXB7+/Cs582JvRpzb+ytcQ4GIjzrMUXcPKP/8QqdlHrEBbZbaNjn48T4muoo0JtOAiMxCYUX0o3dqM4yVtUif8NqaNq4eHIsXRw7nNBHqH2fOo5kXqMC/EUwa0zVTsu1ND6GhQOK7ZhSMR+ctxng4RWMxMd0kcqkGEqxBe9Zdw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=softfail (sender ip
+ is 195.130.217.221) smtp.rcpttodomain=sussex.ac.uk
+ smtp.mailfrom=rr.peercommunityin.org; dmarc=fail (p=none sp=none pct=100)
+ action=none header.from=rr.peercommunityin.org; dkim=fail (body hash did not
+ verify) header.d=rr.peercommunityin.org; arc=pass (0 oda=0 ltdi=0 93)
+Received: from DU2P250CA0027.EURP250.PROD.OUTLOOK.COM (2603:10a6:10:231::32)
+ by LO0P302MB1264.GBRP302.PROD.OUTLOOK.COM (2603:10a6:600:405::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 19:32:42 +0000
+Received: from MAD0EPF000008B5.eurprd04.prod.outlook.com
+ (2603:10a6:10:231:cafe::6f) by DU2P250CA0027.outlook.office365.com
+ (2603:10a6:10:231::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 19:32:42 +0000
+Authentication-Results: mx.microsoft.com 1; spf=softfail (sender IP is
+ 195.130.217.221) smtp.mailfrom=rr.peercommunityin.org; dkim=fail (body hash
+ did not verify) header.d=rr.peercommunityin.org;dmarc=fail action=none
+ header.from=rr.peercommunityin.org;compauth=none reason=405
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ rr.peercommunityin.org discourages use of 195.130.217.221 as permitted
+ sender)
+Received: from eu-smtp-inbound-delivery-1.mimecast.com (195.130.217.221) by
+ MAD0EPF000008B5.mail.protection.outlook.com (10.167.241.137) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
+ via Frontend Transport; Mon, 30 Nov 2026 19:32:41 +0000
+ARC-Authentication-Results: i=1;
+	relay.mimecast.com;
+	dkim=pass header.d=rr.peercommunityin.org header.s=s1024 header.b=Nj+Ex91I;
+	spf=pass (relay.mimecast.com: domain of contact@rr.peercommunityin.org designates 51.91.207.157 as permitted sender) smtp.mailfrom=contact@rr.peercommunityin.org;
+	dmarc=pass (policy=none) header.from=rr.peercommunityin.org
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=dkim.mimecast.com; s=201903; t=1796067161;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 list-unsubscribe:dkim-signature;
+	bh=pCncW4cpJTQU0hs0y/RJfnJidKPMr+4x6K0r39MNkKw=;
+	b=eFQpmq+mvuyiZ4E8Ihpy7EqnHqo091kTL+gPYYdDB1J36dYXuA7xxHsmtcrlN/y46Uk8Hx
+	N3Ckv5UhJtQ97Pnr7jJln5Ktqb0ha2/I6oRTYvxsZmvKhxbOLPpsry78ZanVB69AT/08cI
+	CziS6IepILVFFa2XGgPq+dizzxQiMyPSQIOnSkOUngLHyw1rKFnCSAabB3+OLGicBEfINy
+	JBCDuL6Rz2O/AYdzhQ2toMgczEjlHGgaLMiLAjUQcQ5hz587d34lS0OAv7K33wYpL9P7+4
+	UP5I8aCOMmDqTN2atsD2N9dqG5UQF/iCJAiha10BB4OcaJ1elqy5cbLSh8+6mg==
+ARC-Seal: i=1; a=rsa-sha256; d=dkim.mimecast.com; s=201903; cv=none;
+	t=1796067161;
+	b=QE6lB5jjdXTY+KNIUORVrMNB3dEcV85CQ2eAQQb+HKv5RVD8qHDXDCmb2o93glP3shOevZ
+	Z8gxi5S+11bmJYtOJHKuQD9uvhUdIWeqdKfcMDvSBLjoHxduskEneGJbJW/ILvnysnDVz9
+	oXtJkgwWSeoYIL+sdE7+QL2hu5oB0Nehv2LycbTeNhmH2ytOrd3f9pagirA7r4iXZra7Gx
+	Jem8vJQG77VyF7LVHZKhVlX6TZS0z8FO3gJN6VHgzYL8ATkWU46V/+7b9lJPuBiQRQ6NrE
+	UF/+hmB6SC7L5M7qZpYiwtCmXvX108q+MjJBbIBcekWHZGXo+7oig0tymJJ1SA==
+Authentication-Results-Original: relay.mimecast.com;	dkim=pass
+ header.d=rr.peercommunityin.org header.s=s1024 header.b=Nj+Ex91I;	spf=pass
+ (relay.mimecast.com: domain of contact@rr.peercommunityin.org designates
+ 51.91.207.157 as permitted sender)
+ smtp.mailfrom=contact@rr.peercommunityin.org;	dmarc=pass (policy=none)
+ header.from=rr.peercommunityin.org
+X-MC-Rep: binary re
+Received: from exchange.peercommunityin.org (exchange.peercommunityin.org
+ [51.91.207.157]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ uk-mta-308-AAuVypNZNw2fMNHQ-de9mQ-1; Mon, 30 Nov 2026 19:32:38 +0000
+X-MC-Unique: AAuVypNZNw2fMNHQ-de9mQ-1
+X-Mimecast-MFC-AGG-ID: AAuVypNZNw2fMNHQ-de9mQ_1796067158
+Received: from [127.0.1.1] (51.158.99.164) by S1066925.EX1066925.lan
+ (2001:41d0:69:e700::335b:cf9d) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 20:32:38 +0100
+From: "PCI RR Contact" <contact@rr.peercommunityin.org>
+To: d.makowski@sussex.ac.uk
+Cc: chambersc1@cardiff.ac.uk
+Subject: PCI RR #3370: Final recommendation of your Stage 2 Registered Report
+Date: Mon, 30 Nov 2026 19:32:38 -0000
+List-Unsubscribe: <mailto:contact@rr.peercommunityin.org>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=rr.peercommunityin.org; i=@rr.peercommunityin.org; q=dns/txt;
+ s=s1024; t=1796067158; h=content-type : mime-version : from : to : cc
+ : subject : date : list-unsubscribe;
+ bh=N/p3MpW5kVFGlFZhuUEb7SFStFuWLOEcyvE7vFR13oU=;
+ b=Nj+Ex91ILXfUcp+CL2JpIf9ynA3hAoNsMO2ZoRaRZqF+gcd5X+3N8r61LVoGNK+JCOVkP
+ PrTuDyLwPbheH/oMeE9rhK3WEQnGwDVLvriV5wTT+ewoiucrJZDCJFB9M3yZQl3GMtMx2HA
+ SuK+PdsI46adyZUdlbtJTXwpEFt6LCQ=
+Message-ID: <942c714b-f0e7-4f44-9607-1491cb7d8098@S1066925.EX1066925.lan>
+Return-Path: contact@rr.peercommunityin.org
+X-ClientProxiedBy: S1066925.EX1066925.lan (2001:41d0:69:e700::335b:cf9d) To
+ S1066925.EX1066925.lan (2001:41d0:69:e700::335b:cf9d)
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: FsABfuBOHgpL60Tt7Kbo39yXN3PF6QjupS5s5Ua7H6A_1796067158
+X-Mimecast-Impersonation-Protect: Policy=VIP Impersonation Protection Definition;Similar Internal Domain=false;Similar Monitored External Domain=false;Custom External Domain=false;Mimecast External Domain=false;Newly Observed Domain=false;Internal User Name=false;Custom Display Name List=false;Reply-to Address Mismatch=false;Targeted Threat Dictionary=false;Mimecast Threat Dictionary=false;Custom Threat Dictionary=false
+Content-Type: multipart/alternative;
+	boundary="===============8875417443597244355=="
+X-MS-Exchange-Organization-ExpirationStartTime: 30 Nov 2026 19:32:41.8674
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: 384107ea-77b0-4d9c-afdd-08df4f18b377
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 1888e824-febb-4e67-b443-2f33261bc7e4:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008B5:EE_|LO0P302MB1264:EE_|LOEP302MB104655:EE_
+X-MS-Exchange-Organization-AuthSource: MAD0EPF000008B5.eurprd04.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id: 384107ea-77b0-4d9c-afdd-08df4f18b377
+X-MS-Exchange-AtpMessageProperties: SA|SL
+X-MS-Exchange-Organization-SCL: -1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|704162111799003|4022899009|82310400026|7149299003|7049299003|3109299003|69100299015|12012899012|260918224100599003|260918215300599003|11063799006|19002099009|261009223027099003|16102099003|55112099003|21082099003|18003699003|3023799007|13003099007|8096899003|4076899003|10067099003|261026130827099003|5063699009|56012099006|261102123227099003|261028144727099003|261026135527099003|261026121527099003|261026140227099003|261022115727099003|261022105027099003|261021121427099003|261021123027099003|261021130227099003|261021135927099003|261022113327099003|261022075727099003|261021133027099003;
+X-Forefront-Antispam-Report: CIP:195.130.217.221;CTRY:GB;LANG:en;SCL:-1;SRV:;IPV:CAL;SFV:SFE;H:eu-smtp-inbound-delivery-1.mimecast.com;PTR:eu-smtp-inbound-delivery-1.mimecast.com;CAT:NONE;SFS:(13230040)(704162111799003)(4022899009)(82310400026)(7149299003)(7049299003)(3109299003)(69100299015)(12012899012)(260918224100599003)(260918215300599003)(11063799006)(19002099009)(261009223027099003)(16102099003)(55112099003)(21082099003)(18003699003)(3023799007)(13003099007)(8096899003)(4076899003)(10067099003)(261026130827099003)(5063699009)(56012099006)(261102123227099003)(261028144727099003)(261026135527099003)(261026121527099003)(261026140227099003)(261022115727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261021130227099003)(261021135927099003)(261022113327099003)(261022075727099003)(261021133027099003);DIR:INB;
+X-MS-Exchange-ABP-GUID: 07116aa8-a5a0-476e-8a06-28ecf317289b
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:32:41.7852
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 384107ea-77b0-4d9c-afdd-08df4f18b377
+X-MS-Exchange-CrossTenant-Id: 1888e824-febb-4e67-b443-2f33261bc7e4
+X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008B5.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P302MB1264
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:03.0840909
+X-MS-Exchange-Processed-By-BccFoldering: 15.21.0662.012
+X-Microsoft-Antispam-Mailbox-Delivery:
+	wl:1;pcwl:1;ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944506478)(944626604)(920097)(811242)(255002)(410001)(930201)(20251009284)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?cFJ4djFMRjBTWDRDKy9qZHQveEsvR1RBb1o0c0hMeVlJOUVLQmRsNUhodjhS?=
+ =?utf-8?B?RjlBRDMzOEJObDdkdHE1RmpnK2RpWFdkQnRoRUxGcmxUUklMa0dTcVN6ZHA4?=
+ =?utf-8?B?TU1GMUViSHhwNVByaU5Od0tEdWtoRVVoQzQrMURvL1R3T3V2N1BpYU5HLzRM?=
+ =?utf-8?B?QjNLODVBVXF1alFMMXF6bmxIcE5OSEV3Skd5UUU0OHdVOXlTdXJiUFlwek5Z?=
+ =?utf-8?B?ZlVMUzBpRU82R1Z5OWhRbkNJaGkya2Z2eHQwL1FQN1RpeHFxTmd5Ly9KczZs?=
+ =?utf-8?B?S3VVWkh6WTBKYS9ESVMvZElCaFlPS2xqNzJjRnFyS0VuOG04dEdRam5zNFpI?=
+ =?utf-8?B?WUxjZ3BqaytOWjU4NDh2eTJQb2V4ZVJxSG5nMVEwK0pnNkZXaXpVdDRMU0xJ?=
+ =?utf-8?B?QmxjNmZBeVpsVXhRbzVUZ3JpaHd2YjJrSnZGc2Y3TkxhNEcvaEhmQ2VTRjNF?=
+ =?utf-8?B?enYvTXhURHFjZUorVEhHOXB6aEJqY3RBdEJXZ1pEaU9MUlkzelNmUm9TRFBj?=
+ =?utf-8?B?NlFrRStLWWVaOGl0TEVNSmREY3JzTnlOQXpmTVA3dFlrTDRBcEFTN0IwVEcv?=
+ =?utf-8?B?elBSQS9iNWpHeFV5aElmNHNMNTdFbEVlbFVkQmdhamZjLy9QT3pTSXlPNGxy?=
+ =?utf-8?B?NkZJeWVoQnN0SnBpVEVCUHFoVmE3NmtHSFVPS0VPMElwU3VJWTlBMFhsKzQ4?=
+ =?utf-8?B?MlBHOEtWWkNja2prMHVTd1RlckJhRndnTVJuN1BaUjZNbjhMaFJuZFZxVmNK?=
+ =?utf-8?B?QkVNR2VmamprMTdKM2d3WDZIOTFLYmRjT3VOWWlPdEcxUCsvUE5vRjlQV0tQ?=
+ =?utf-8?B?ejhkRUZBaUs3eWhJVVFyRG13TnJ1bm5QeXlSdnZyYXY4UUhGUjJqYzJOLytj?=
+ =?utf-8?B?TVFmNWxZTGNPM3pzRXNKMnd4bmpVbExtc3VxcEovK1o1ZEFqMkU3bzlqYllu?=
+ =?utf-8?B?M1hEdENrM0lOdVMxYTdkYWwxWEpNMFBHWnRLWmlrUVY0bldxVkczTC9Kb0x6?=
+ =?utf-8?B?Wmw4M09yNmhHeUJhYmx0QU1vbXZCUXY3TWJvb0g2RnVFdlNBQkEvWnVrSE9X?=
+ =?utf-8?B?Y2JWNmZNY0RDQVVGc3BhYThyTnpBWEM2YVA5S2QrOWl1WlY5YTIzU3RJVXJy?=
+ =?utf-8?B?eWhXVW9YMHU3U2gzY0hQOUN6TXV4MmtXMHdMYms1S0xIL2pnTkVwbmZPSnZy?=
+ =?utf-8?B?dEM4MUkyWUdpWnA4ckF2cUQwYVdVRlg1eHlMcTFTS0dRb1NWSVdVcFpLK0ZV?=
+ =?utf-8?B?QWRhb3ZCVS80WEZrWi9PektHdU1qU3diT0FnMzhIMGozbExJbzNDZkViSWI0?=
+ =?utf-8?B?THlNMU95ZWhla0lVK1c1N0o0SWhVMFFUZnRidTF1d2dLNjB2ZkpmSFhxYnla?=
+ =?utf-8?B?Lzd0dXRnZlErUzgxdWFEMEhUaHJBNG91TkV6M3hTRjc3U3NUYTJrY1JXdDhU?=
+ =?utf-8?B?dzN1eHZTem16Si9vVFRSY2p5bXhXbXhJUDlWaWtBZ2dJU2xhU0xQbTZCbnNR?=
+ =?utf-8?B?djJsdmJjemhuK2xSd21VNnZoU2Z2OCtHSW1Dbk9NVEhRbkRPWlEybTVhRWE2?=
+ =?utf-8?B?TTA0aWJSNDYxQ085clNTVDEzTzZZa0g1VFJCQjQ0clhSUGZIUnM0S2t0NlNT?=
+ =?utf-8?B?YXpISG92UGczWCt6UGs1SG9ldEErbUovTzk3M3RGeE5OMGYraDhDL2hRanVC?=
+ =?utf-8?B?Wk03aTNpUUhFVjVYL0JjREk3N2hCSU5qeWdMSFZaYWdjR2xmOEN4RWdyOHJp?=
+ =?utf-8?B?MXNyZjQ3RUhBaU92bmp4OUdFdkR4YUhwOHI0ZjMyVGloTFpLdEcvbXFnWi90?=
+ =?utf-8?B?QXhQaFlqdVBOZzJtWGVwOXJweHE1Nzl2b3VZVTY0UkpQQmFUZ0k3djVrRXZD?=
+ =?utf-8?B?MmswVXhjSmJmMFNycG5WRVhObU1FTWpOSjhJMkdKL3B2RDUzZ09PelVUNTdD?=
+ =?utf-8?B?aXJ6UGw2aVBxeHcyb2xtRzVVTnl6MVdqbzdaeXlnRHBrbEhVSFRBdHI4UmNi?=
+ =?utf-8?B?L3IxV0R3dkpvWHBDRENJb3VxQ2haVEl4NzcxQ2NtdGFtNmdHbG9sSmpBbGha?=
+ =?utf-8?B?dWsrdy9JUXR5VWorZVdkanZQbG1jbEh2YTNZYy80LzVwZHJRQ3JDVzlUTG40?=
+ =?utf-8?B?Z0kzY2F6d25UNHRGamlXb25JR29ENTVURmI2clZtWnpWcVJHTWIvc2ZSRE04?=
+ =?utf-8?B?bEw1aHR1LzRReGxXbWFlc2RjREVDaUwvNzdjTUk0OHdVT0xhRE1LcGYvY1I0?=
+ =?utf-8?B?YTFXb01ZemhGelpxc08vSklYdnZkeHUrUEM0eGJxN2x0VXNVR0NsTkJzdEU3?=
+ =?utf-8?B?Q2FOdEd3eUNNWk9qMTZOZHF5dFNwMFJRZ0JvUTcrMFV4NUFqdEx0WElQaTJl?=
+ =?utf-8?B?T3JhMm5FdlFDZlZHTnA4SUx0TE8xRG02dmI5RzE0aWZyNnFyRy9xc2QxMnlr?=
+ =?utf-8?B?eno3VUM5ZXEyNHloZzVjRHZqZjROTjlUaHROejFOcVVYY1NvRkZHM21SK1VW?=
+ =?utf-8?B?SXJ3SUhJTlpHZTErQ3ZJR3ZCMHN4WkZLL3BiVHdFMHVPNXdGK0QyZjkvcGQ5?=
+ =?utf-8?B?SWtyOFVFZExvUTRkV1AzSVFjMFlCSE95S0s3bG12YXBkWnoyZS9hMHNIWUVG?=
+ =?utf-8?B?MDkyTFBPT3hpUkVMTHVGeWNCZG16djQyTVcyVjl2OWZtNlhhNW9XQk9JS3Zz?=
+ =?utf-8?B?ZTZ6c0ltSTFXQzBWVkdGNXVpeldwRFZZS2pHV0N0Und1b3orN0dRUW5yOGt0?=
+ =?utf-8?B?UmFCNDRocXlZU0RHRWU4SnpoUlZhS2tURHJCVHEycmJVT2tBcFd2VFYzWDVN?=
+ =?utf-8?B?Rys5ejJVZnBZTzlTZWxPaWI4U0tHaWkvZE1zKzZ2RWFRMFZiUC9nMTNNU01z?=
+ =?utf-8?B?NDA2MEF6SUtyZ1ZDSzlEME45U1pFNmsvbENFZDRTL0cvQjhRaGdwQUxiSHh5?=
+ =?utf-8?B?WWNrZEZNMDNRVW9xRjRWS2ZxUjRGOHVjRHFIQVdVbGZneldOZ2l1b0dZNmR2?=
+ =?utf-8?B?b2dmeEw0WnZlNmVWY3JEcHB0QVdaK3ozVi94LzFYQkRxZmEwemhtUXhOaThU?=
+ =?utf-8?B?dUt6anNzL1ZWWFpwN1pINkhGeG5Zb21WcjJrQXhuTVFKS0hmdzVBdFVGaHA2?=
+ =?utf-8?B?eVhwM1BUTzRZMEVEa05obVpFTmdhQ3hXRnQ1cVE1aXg0a2M4VTZRVGE1bGRt?=
+ =?utf-8?B?endObUtNUnNTaEhLRVFsOElpR212bk82MXpuZ055UDllWFRnaWFQckYrTzBz?=
+ =?utf-8?B?aURsMWYyVUZaL2JuMTZkdFFpWjQzUkxIVjRlTXQwRkpNNEtabHF0aktielhO?=
+ =?utf-8?B?b1k0ZUpVKzZqeG1aWFFGdzY3Zlo3cHEvK3VNQlFtT055L3FzdS9mTFBnNlJL?=
+ =?utf-8?B?REQ3UHRHOGxNZ3JGTzJSRDNGYzZCQUNTK0p0cm0ya0lJZUw2UHVDWmY2UT09?=
+MIME-Version: 1.0
+
+--===============8875417443597244355==
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+ =20
+  =09
+
+     =20
+       =20
+         =20
+           =20
+             =20
+           =20
+           =20
+             =20
+             =20
+                PCI RR
+             =20
+             =20
+             =20
+             =20
+                Final recommendation of your Stage 2 Registered Report
+             =20
+             =20
+           =20
+         =20
+       =20
+       =20
+     =20
+     =20
+     =20
+       =20
+          Dear Dominique Makowski,
+=C2=A0
+We are pleased to inform you that the peer-review process concerning your S=
+tage 2 Registered Report entitled Testing the Relationship between Phenomen=
+ological Control related to Illusion Sensitivity has reached a favorable co=
+nclusion.
+=C2=A0
+A recommendation text written by the recommender has been published by PCI =
+RR, along with the final list of eligible PCI RR-friendly journals that wil=
+l accept your Stage 2 manuscript without further peer review. If you consen=
+ted to notifying PCI RR-interested journals your recommendation then we wil=
+l also alert them about the acceptance.
+=C2=A0
+The reviews, author responses and recommender decisions associated with the=
+ Stage 2 manuscript have=C2=A0 also been published on the PCI RR website.
+=C2=A0
+The final recommendation may be found at: https://url.uk.m.mimecastprotect.=
+com/s/OASiC9gLlTkBoWXlTofNYtqxo47?domain=3Drr.peercommunityin.org
+
+Note that the recommendation text, all reviews, editorial decisions and aut=
+hor's replies have a DOI. You will find them below the corresponding texts =
+on the recommendation text webpage.
+It is very important that you follow the instructions below:
+
+Please prepare a new version of your article PDF without line numbering
+Please add the PCI RR badge on the 1st page of your article PDF. Then add a=
+ hyperlink on the badge pointing to https://url.uk.m.mimecastprotect.com/s/=
+Axn_C0LX1hG36X57sDhPRt9RbG-?domain=3Ddoi.org. This can be done by pasting t=
+he badge on the 1st page of your source file, creating a hyperlink, and the=
+n saving the file as a PDF. It can also be done directly on the PDF file wi=
+th a PDF editing software.
+Please upload this new version to the preprint server as a new version.=C2=
+=A0This will indicate that your article has been peer-reviewed and recommen=
+ded by PCI RR.
+
+
+You will find the PCI RR badge, instructions and an example of a PDF here: =
+https://url.uk.m.mimecastprotect.com/s/JGkqCg2QrTA2V1RoF2ikXt4QTDY?domain=
+=3Dpeercommunityin.org (you will need to enter this password to access the =
+page: badges_@PCI).=20
+=C2=A0
+Publishing in a PCI RR-friendly journal. If you wish to publish your recomm=
+ended preprint in one of the listed PCI RR-friendly journals in your Stage =
+2 recommendation, simply submit the final version of the preprint to the jo=
+urnal (as either a Stage 2 Registered Report or as a standard research arti=
+cle if the journal doesn't have in internal submission track for Registered=
+ Reports). Note in your cover letter that your submission has been positive=
+ly recommended by PCI RR, and be sure to include links to the Stage 1 and S=
+tage 2 recommendations in both the cover letter and the main text of the ma=
+nuscript. Once the assigned editor has confirmed that your submitted prepri=
+nt is the same as the recommended preprint, and that the manuscript meets t=
+he journal's formatting requirements (e.g., concerning word count), your su=
+bmission will be accepted without further peer review.
+=C2=A0
+Your feedback matters. Please take 5 minutes to leave anonymous feedback ab=
+out your experience of the Stage 2 review process for this submission (as w=
+ell as the previous Stage 1 review process, if you haven't already done so)=
+: https://url.uk.m.mimecastprotect.com/s/w2WGCj8Oxunqp4XBI7sAEtmdgmP?domain=
+=3Dregisteredreports.cardiff.ac.uk Feedback from authors helps us understan=
+d what we=E2=80=99re doing well, what we could do better, and how we can im=
+prove and innovate the review process for Registered Reports. This feedback=
+ is collected by the Registered Reports Community Feedback website which is=
+ an independent service and research project, being undertaken by Cardiff U=
+niversity.
+=C2=A0
+Thank you for using PCI RR. We looking forward to receiving submissions fro=
+m you again in future.
+=C2=A0
+Sincerely,
+=C2=A0
+The Managing Board of PCI RR
+       =20
+     =20
+     =20
+     =20
+
+     =20
+  =09
+
+   =20
+
+   =20
+
+   =20
+
+   =20
+
+   =20
+
+   =20
+
+   =20
+     =20
+        PCI Registered Reports is one of the communities of the parent proj=
+ect Peer Community In. It is a community of researchers across all research=
+ areas dedicated to the recommendation of registered reports that are publi=
+cly available in open archives (such as bioRxiv, arXiv, PaleorXiv, etc.) ba=
+sed on a high quality peer review process. This project was driven by a des=
+ire to establish a free, transparent, and public scientific publication sys=
+tem based on the review and recommendation of preprints. More information c=
+an be found on the website of PCI Registered Reports (https://url.uk.m.mime=
+castprotect.com/s/RoTJCk7OyHOQmyjKhJtnAtGT4tD?domain=3Drr.peercommunityin.o=
+rg).
+In case you have any questions or queries, please email us at: contact@rr.p=
+eercommunityin.org.
+If you wish to modify your profile or the fields and frequency of alerts, p=
+lease click on your user name in the top right corner of the website, then =
+click on 'Profile' or follow this link: https://url.uk.m.mimecastprotect.co=
+m/s/Nlw_Cl7MzH2Zgw8VsYuMxtzD0i1?domain=3Drr.peercommunityin.org.
+     =20
+   =20
+ =20
+
+
+--===============8875417443597244355==
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html style=3D"font-size:12pt;">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"></=
+head>
+<body style=3D"
+  	background: #a5c5d5;
+  	text-align: center;
+    padding: 25px;
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  ">
+  	<div style=3D"
+  	  background:#ffffff !important;
+  	  color:#333333 !important;
+      margin: 0 auto;
+      padding: 10px 15px;
+  	  max-width: 600px;
+  	  border-radius: 4px;
+  	  text-align: left;
+    ">
+
+     =20
+        <table>
+          <tr>
+            <td style=3D"vertical-align: center; text-align: left;">
+              <img style=3D"width: 150px; border-radius: 4px;" src=3D"https=
+://rr.peercommunityin.org/PCIRegisteredReports/static/_26.8.0/images/small-=
+background.png" alt=3D"PCI">
+            </td>
+            <td style=3D"vertical-align: center; text-align: left;">
+             =20
+              <label style=3D"margin: 0 15px; font-size: 14px; font-weight:=
+ bold; font-style: italic; color: #598398; text-align: left;">
+                PCI RR
+              </label>
+             =20
+             =20
+              <h1 style=3D"margin: 0 15px; color: #555555; font-size: 20px;=
+ text-align: left;">
+                Final recommendation of your Stage 2 Registered Report
+              </h1>
+             =20
+            </td>
+          </tr>
+        </table>
+        <hr style=3D"border-top: 1px solid #dddddd; margin: 15px 0px;">
+     =20
+     =20
+     =20
+        <!-- CONTENT START -->
+          <div>Dear Dominique Makowski,</div>
+<div>&nbsp;</div>
+<div>We are pleased to inform you that the peer-review process concerning y=
+our Stage 2 Registered Report entitled<strong> Testing the Relationship bet=
+ween Phenomenological Control related to Illusion Sensitivity </strong>has =
+reached a favorable conclusion.</div>
+<div>&nbsp;</div>
+<div>A recommendation text written by the recommender has been published by=
+ PCI RR, along with the final list of eligible PCI RR-friendly journals tha=
+t will accept your Stage 2 manuscript without further peer review. If you c=
+onsented to notifying <a href=3D"https://url.uk.m.mimecastprotect.com/s/2zy=
+ACmyMATjnEo3guNC8vtRi_GO?domain=3Drr.peercommunityin.org" target=3D"_blank"=
+ rel=3D"noopener">PCI RR-interested journals</a> your recommendation then w=
+e will also alert them about the acceptance.</div>
+<div>&nbsp;</div>
+<div>The reviews, author responses and recommender decisions associated wit=
+h the Stage 2 manuscript have&nbsp; also been published on the PCI RR websi=
+te.</div>
+<div>&nbsp;</div>
+<div>The final recommendation may be found at: <a href=3D"https://url.uk.m.=
+mimecastprotect.com/s/OASiC9gLlTkBoWXlTofNYtqxo47?domain=3Drr.peercommunity=
+in.org">https://rr.peercommunityin.org/articles/rec?id=3D3370</a></div>
+<div>
+<p>Note that the recommendation text, all reviews, editorial decisions and =
+author's replies have a DOI. You will find them below the corresponding tex=
+ts on the recommendation text webpage.</p>
+<p>It is very important that you follow the instructions below:</p>
+<ol>
+<li><strong>Please prepare a new version of your article PDF without line n=
+umbering</strong></li>
+<li><strong>Please add the PCI RR badge on the 1st page of your article PDF=
+</strong>. Then add a hyperlink on the badge pointing to <a href=3D"https:/=
+/url.uk.m.mimecastprotect.com/s/Axn_C0LX1hG36X57sDhPRt9RbG-?domain=3Ddoi.or=
+g">https://doi.org/10.24072/pci.rr.103370</a>. This can be done by pasting =
+the badge on the 1st page of your source file, creating a hyperlink, and th=
+en saving the file as a PDF. It can also be done directly on the PDF file w=
+ith a PDF editing software.</li>
+<li><strong>Please upload this new version to the preprint server as a new =
+version.&nbsp;</strong>This will indicate that your article has been peer-r=
+eviewed and recommended by PCI RR.</li>
+</ol>
+</div>
+<div>You will find the PCI RR badge<span style=3D"font-weight: 400;">, inst=
+ructions</span>=E2=80=8B and an example of a PDF here: <a class=3D"theme ma=
+rkdown__link" href=3D"https://url.uk.m.mimecastprotect.com/s/JGkqCg2QrTA2V1=
+RoF2ikXt4QTDY?domain=3Dpeercommunityin.org" target=3D"_blank" rel=3D"noopen=
+er noreferrer">https://peercommunityin.org/badges</a> (you will need to ent=
+er this password to access the page: badges_@PCI).&nbsp;</div>
+<div>&nbsp;</div>
+<div><strong>Publishing in a PCI RR-friendly journal.</strong> If you wish =
+to publish your recommended preprint in one of the listed PCI RR-friendly j=
+ournals in your Stage 2 recommendation, simply submit the final version of =
+the preprint to the journal (as either a Stage 2 Registered Report or as a =
+standard research article if the journal doesn't have in internal submissio=
+n track for Registered Reports). Note in your cover letter that your submis=
+sion has been positively recommended by PCI RR, and be sure to include link=
+s to the Stage 1 and Stage 2 recommendations in both the cover letter and t=
+he main text of the manuscript. Once the assigned editor has confirmed that=
+ your submitted preprint is the same as the recommended preprint, and that =
+the manuscript meets the journal's formatting requirements (e.g., concernin=
+g word count), your submission will be accepted without further peer review=
+.</div>
+<div>&nbsp;</div>
+<div><span style=3D"font-weight: 400;"><strong>Your feedback matters.</stro=
+ng> Please take 5 minutes to leave anonymous feedback about your experience=
+ of the Stage 2 review process for this submission (as well as the previous=
+ Stage 1 review process, if you haven't already done so):</span> <a href=3D=
+"https://url.uk.m.mimecastprotect.com/s/w2WGCj8Oxunqp4XBI7sAEtmdgmP?domain=
+=3Dregisteredreports.cardiff.ac.uk"><span style=3D"font-weight: 400;">https=
+://registeredreports.cardiff.ac.uk/feedback/feedback/decision_letter.php</s=
+pan></a><span style=3D"font-weight: 400;"> Feedback from authors</span> hel=
+ps us understand what we=E2=80=99re doing well, what we could do better, an=
+d how we can improve and innovate the review process for Registered Reports=
+. <span style=3D"font-weight: 400;">This feedback is collected by the </spa=
+n><a href=3D"https://url.uk.m.mimecastprotect.com/s/XvyGCnONBc7oMZ2Pu0FQ7tJ=
+txT1?domain=3Dregisteredreports.cardiff.ac.uk"><span style=3D"font-weight: =
+400;">Registered Reports Community Feedback</span></a><span style=3D"font-w=
+eight: 400;"> website which is an independent service and research project,=
+ being undertaken by Cardiff University.</span></div>
+<div>&nbsp;</div>
+<div>Thank you for using PCI RR. We looking forward to receiving submission=
+s from you again in future.</div>
+<div>&nbsp;</div>
+<div>Sincerely,</div>
+<div>&nbsp;</div>
+<div>The Managing Board of PCI RR</div>
+        <!-- CONTENT END -->
+     =20
+     =20
+     =20
+
+     =20
+  	</div>
+
+   =20
+
+   =20
+
+   =20
+
+   =20
+
+   =20
+
+   =20
+
+    <div style=3D"
+  	  color: #555555;
+      margin: 0 auto;
+      margin-top: 25px;
+  	  max-width: 600px;
+      text-align: left;
+      padding: 0 15px;
+    ">
+     =20
+        <p><em>PCI Registered Reports</em> is one of the communities of the=
+ parent project Peer Community In. It is a community of researchers across =
+all research areas dedicated to the recommendation of registered reports th=
+at are publicly available in open archives (such as bioRxiv, arXiv, PaleorX=
+iv, etc.) based on a high quality peer review process. This project was dri=
+ven by a desire to establish a free, transparent, and public scientific pub=
+lication system based on the review and recommendation of preprints. More i=
+nformation can be found on the website of <em>PCI Registered Reports&nbsp;<=
+/em>(<a href=3D"https://url.uk.m.mimecastprotect.com/s/RoTJCk7OyHOQmyjKhJtn=
+AtGT4tD?domain=3Drr.peercommunityin.org" target=3D"_blank" rel=3D"noopener"=
+>https://rr.peercommunityin.org/about/about</a>).</p>
+<p>In case you have any questions or queries, please email us at: <a href=
+=3D"mailto:contact@rr.peercommunityin.org" target=3D"_blank" rel=3D"noopene=
+r">contact@rr.peercommunityin.org</a>.</p>
+<p>If you wish to modify your profile or the fields and frequency of alerts=
+, please click on your user name in the top right corner of the website, th=
+en click on 'Profile' or follow this link: <a href=3D"https://url.uk.m.mime=
+castprotect.com/s/Nlw_Cl7MzH2Zgw8VsYuMxtzD0i1?domain=3Drr.peercommunityin.o=
+rg" target=3D"_blank" rel=3D"noopener">https://rr.peercommunityin.org/defau=
+lt/user/login?_next=3D%2Fdefault%2Fuser%2Fprofile</a>.</p>
+     =20
+    </div>
+  </body>
+</html>
+
+--===============8875417443597244355==--
